@@ -1,6 +1,6 @@
 cask "cofferly" do
-  version "0.5.3"
-  sha256 "10b49b8e75fa25cf3dc5080dc5ea15455ae43c8dd2158fbd7f05b512bf86a3ef"
+  version "0.5.4"
+  sha256 "9ba499870bca137cf7966f06145645129c9753d05e89871a7d7046f7175adfa3"
   auto_updates true
 
   url "https://github.com/iosswiftdev/homebrew-cofferly/releases/download/v#{version}/Cofferly-#{version}.zip"

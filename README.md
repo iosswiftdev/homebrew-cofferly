@@ -42,15 +42,23 @@ brew upgrade --cask cofferly
 
 ## Uninstall
 
-**Easiest, leaving nothing behind (0.2.0 and later):** open Cofferly's Settings › Security ›
-**Uninstall Cofferly…** and confirm with Touch ID or your Mac password. It removes your history,
-settings and Cofferly's encryption keys in the Keychain (which removing the app alone can't
-reach), then moves the app to the Trash. Installed with Homebrew, it shows the one command that
-finishes the job: `brew uninstall --cask cofferly`. Want to keep your history? Make a backup
-first in Settings › History › **Back Up…**.
+**Easiest (0.2.0 and later):** open Cofferly's Settings › Security › **Uninstall Cofferly…** and
+confirm with Touch ID or your Mac password. It removes Cofferly and what it stored on this Mac:
+history, settings, caches and its keys in the Keychain (which removing the app alone can't
+reach), then moves the app to the Trash. Your backups and history copies aren't touched.
+Installed with Homebrew, it shows the one command that finishes the job:
+`brew uninstall --cask cofferly`. Want to keep your history? Make a backup first in
+Settings › History › **Back Up…**.
 
-Or by hand, as below. To leave nothing behind that way, first choose Settings › Security ›
-**Erase History and Start Over**, which deletes the Keychain keys.
+Or by hand, as below. That way Cofferly's keys stay in your Keychain: **Uninstall Cofferly…**
+above is what removes them. Settings › Security › **Erase History and Start Over** isn't an
+uninstall: it erases your history and the keys that opened it, keeps your settings, and makes
+new keys for a new, empty history. Backups you made before it can then be restored only on
+another Mac.
+
+Copies of your history that Cofferly kept before removing items no key can open (0.5.4 and
+later) aren't erased by Uninstall or Start Over: they stay in Application Support › Cofferly
+History Copies until you move them to the Trash.
 
 **Installed with Homebrew:**
 
@@ -71,6 +79,8 @@ brew uninstall --cask --zap cofferly
 3. Optionally remove your history and settings:
    - `~/Library/Application Support/Cofferly`
    - `~/Library/Preferences/app.cofferly.macos.cofferly.plist`
+   - `~/Library/Application Support/Cofferly History Copies` (0.5.4 and later, if Cofferly kept
+     copies of your history): move it to the Trash if you don't want them
 
 **Afterwards**, if you like: remove Cofferly from System Settings › Privacy & Security ›
 Accessibility (select it, then −). If "Open at login" was on, its Login Items entry usually
